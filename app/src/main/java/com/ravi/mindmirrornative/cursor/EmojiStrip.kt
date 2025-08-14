@@ -1,5 +1,8 @@
 package com.ravi.mindmirrornative.cursor
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -18,12 +21,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ravi.mindmirrornative.R
 import com.ravi.mindmirrornative.ui.theme.MindMirrorNativeTheme
+import kotlin.math.abs
 
 /**
  * Horizontal strip of the 5 emoji icons (emo_1 .. emo_5) spaced across the width.
@@ -33,7 +38,8 @@ import com.ravi.mindmirrornative.ui.theme.MindMirrorNativeTheme
 fun EmojiStrip(
 	selectedIndex: Int = -1,
 	onSelected: (Int) -> Unit = {},
-	modifier: Modifier = Modifier
+		modifier: Modifier = Modifier,
+		sliderFraction: Float = 0f
 ) {
 	val emojis = listOf(
 		R.drawable.emo_1,
@@ -48,8 +54,20 @@ fun EmojiStrip(
 		horizontalArrangement = Arrangement.SpaceBetween,
 		verticalAlignment = Alignment.CenterVertically
 	) {
-		emojis.forEachIndexed { index, resId ->
-			val isSelected = index == selectedIndex
+			emojis.forEachIndexed { index, resId ->
+				val isSelected = index == selectedIndex
+
+				// Proximity-based target scale
+				val center = index.toFloat() / (emojis.size - 1).toFloat()
+				val distance = abs(sliderFraction.coerceIn(0f, 1f) - center)
+				val influenceRadius = 0.28f
+				val proximity = ((influenceRadius - distance) / influenceRadius).coerceIn(0f, 1f)
+				val targetScale = 1f + 0.4f * (proximity * proximity)
+                val animatedScale by animateFloatAsState(
+                    targetValue = targetScale,
+                    animationSpec = tween(durationMillis = 130, easing = FastOutSlowInEasing),
+                    label = "emojiScale"
+                )
 			Box(
 				modifier = Modifier
 					.size(56.dp)
@@ -64,7 +82,9 @@ fun EmojiStrip(
 				Image(
 					painter = painterResource(id = resId),
 					contentDescription = null,
-					modifier = Modifier.size(36.dp)
+						modifier = Modifier
+							.size(36.dp)
+							.scale(animatedScale)
 				)
 			}
 		}

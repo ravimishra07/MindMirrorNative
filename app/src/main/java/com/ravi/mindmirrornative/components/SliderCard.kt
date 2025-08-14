@@ -78,7 +78,8 @@ fun SliderCard(
 
             Spacer(Modifier.height(12.dp))
            // add the specfic view
-            EmojiStrip()
+            val fraction = if (max != min) ((value - min).toFloat() / (max - min).toFloat()).coerceIn(0f, 1f) else 0f
+            EmojiStrip(sliderFraction = fraction)
             Spacer(Modifier.height(12.dp))
 
             // Labels 1 ... 10 (optional: show only ends)
