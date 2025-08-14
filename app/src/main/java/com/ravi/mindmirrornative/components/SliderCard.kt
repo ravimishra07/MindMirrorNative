@@ -40,6 +40,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import com.ravi.mindmirrornative.cursor.EmojiStrip
+import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -85,7 +86,11 @@ fun SliderCard(
 //                Text("$min", color = textSecondary, style = MaterialTheme.typography.labelSmall)
                 Slider(
                     value = value.toFloat(),
-                    onValueChange = { /* same as yours */ },
+                    onValueChange = { newValue ->
+                        val clamped = newValue.coerceIn(min.toFloat(), max.toFloat())
+                        value = clamped.roundToInt()
+                        onValueChanged(value)
+                    },
                     valueRange = min.toFloat()..max.toFloat(),
                     steps = (max - min - 1).coerceAtLeast(0),
                     modifier = Modifier.fillMaxWidth(),
