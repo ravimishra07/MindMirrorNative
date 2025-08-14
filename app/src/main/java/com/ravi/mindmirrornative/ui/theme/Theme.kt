@@ -53,7 +53,7 @@ fun MindMirrorNativeTheme(
     val colors = if (darkTheme) {
         darkColorScheme(
             // Main background from image: 0B0B12
-            surface = Color(0xFF0B0B12),
+            surface = Color(0xFF01030C),
             background = Color(0xFF0B0B12),
             // Card background: slightly lighter than main background
             surfaceVariant = Color(0xFF161626),
@@ -209,7 +209,7 @@ object MindMirrorColors {
     val BackgroundLight = Color(0xFFFFFFFF)
 
     // Card/surface colors
-    val SurfaceDark = Color(0xFF161626)
+    val SurfaceDark = Color(0xFF1E1E34)
     val SurfaceLight = Color(0xFFE2E8F0)
 
     // Primary blue accents from image

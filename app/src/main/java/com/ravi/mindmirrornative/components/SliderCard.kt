@@ -24,7 +24,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Insights
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.ui.Alignment
@@ -32,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import com.ravi.mindmirrornative.cursor.EmojiStrip
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,10 +76,13 @@ fun SliderCard(
             }
 
             Spacer(Modifier.height(12.dp))
+           // add the specfic view
+            EmojiStrip()
+            Spacer(Modifier.height(12.dp))
 
             // Labels 1 ... 10 (optional: show only ends)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text("$min", color = textSecondary, style = MaterialTheme.typography.labelSmall)
+//                Text("$min", color = textSecondary, style = MaterialTheme.typography.labelSmall)
                 Slider(
                     value = value.toFloat(),
                     onValueChange = { /* same as yours */ },
@@ -118,7 +129,7 @@ fun SliderCard(
                     }
 
                 )
-                Text("$max", color = textSecondary, style = MaterialTheme.typography.labelSmall)
+//                Text("$max", color = textSecondary, style = MaterialTheme.typography.labelSmall)
             }
 
 
@@ -129,8 +140,43 @@ fun SliderCard(
     }
 }
 
+@Composable
+fun MoodView(){
+    val bg = Color(0xFF0E1523)          // dark card
+    val textPrimary = Color(0xFFEAF0FF) // light text
+    val textSecondary = Color(0xFF94A3B8)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(8.dp),
+        horizontalArrangement = Arrangement.SpaceEvenly
+    ) {
+        val icons = listOf(
+            Icons.Outlined.Home,
+            Icons.Outlined.Insights,
+            Icons.Outlined.Settings,
+            Icons.Outlined.FavoriteBorder,
+            Icons.Outlined.AccountCircle
+        )
+
+        icons.forEach { icon ->
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                modifier = Modifier
+                    .weight(1f)        // Equal width for each icon
+                    .aspectRatio(1f)   // Make them square
+                    .padding(4.dp)     // Optional inner padding
+            )
+        }
+    }
+}
 @androidx.compose.ui.tooling.preview.Preview
 @androidx.compose.runtime.Composable
 private fun MoodSliderPreview() {
-    SliderCard()
+    Column {
+        SliderCard()
+        MoodView()
+    }
+
 }

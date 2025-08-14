@@ -51,7 +51,6 @@ fun HomePageLayout(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(top = 16.dp) // Simple top padding for preview compatibility
     ) {
         Toolbar(
             dayOfWeek = dayFormat.format(today),
