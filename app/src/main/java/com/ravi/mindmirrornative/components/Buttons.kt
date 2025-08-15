@@ -15,6 +15,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.sp
 import com.ravi.mindmirrornative.components.common.Dimens
 import com.ravi.mindmirrornative.ui.theme.MindMirrorNativeTheme
+import com.ravi.mindmirrornative.ui.theme.TextColors
+import com.ravi.mindmirrornative.ui.theme.CardColors
+import com.ravi.mindmirrornative.ui.theme.UtilityColors
 
 /** Common pill button that can be transparent and relies on passed icon */
 @Composable
@@ -22,8 +25,8 @@ fun PillButton(
     text: String,
     modifier: Modifier = Modifier,
     leadingIcon: ImageVector? = null,
-    background: Color = Color.Transparent,
-    contentColor: Color = Color(0xFFE5E7EB),
+    background: Color = UtilityColors.Transparent,
+    contentColor: Color = TextColors.Muted,
     onClick: () -> Unit
 ) {
     Row(
@@ -44,7 +47,7 @@ fun PillButton(
 @Composable
 private fun PreviewPillButton() {
     MindMirrorNativeTheme (darkTheme = true) {
-        PillButton(text = "Quick log", background = Color(0xFF1F2937)) {}
+        PillButton(text = "Quick log", background = CardColors.Border) {}
     }
 }
 
@@ -52,7 +55,7 @@ private fun PreviewPillButton() {
 @Composable
 private fun PreviewPillButtonTransparent() {
     MindMirrorNativeTheme(darkTheme = true) {
-        PillButton(text = "Transparent", background = Color.Transparent) {}
+        PillButton(text = "Transparent", background = UtilityColors.Transparent) {}
     }
 }
 

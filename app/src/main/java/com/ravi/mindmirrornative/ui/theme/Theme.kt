@@ -19,6 +19,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+
 private val AppFontFamily: FontFamily = FontFamily.Default
 
 private val DarkColorScheme = darkColorScheme(
@@ -53,60 +54,60 @@ fun MindMirrorNativeTheme(
     val colors = if (darkTheme) {
         darkColorScheme(
             // Main background from image: 0B0B12
-            surface = Color(0xFF01030C),
-            background = Color(0xFF0B0B12),
+            surface = SurfaceColors.Dark,
+            background = BackgroundColors.Dark,
             // Card background: slightly lighter than main background
-            surfaceVariant = Color(0xFF161626),
+            surfaceVariant = SurfaceColors.DarkVariant,
             // Primary blue accent from image: 0EA5E9, 2563EB
-            primary = Color(0xFF0EA5E9),
-            onPrimary = Color(0xFFFFFFFF),
+            primary = PrimaryColors.Blue,
+            onPrimary = UtilityColors.White,
             // Secondary blue: 2F80ED
-            secondary = Color(0xFF2F80ED),
-            onSecondary = Color(0xFFFFFFFF),
+            secondary = PrimaryColors.SecondaryBlue,
+            onSecondary = UtilityColors.White,
             // Tertiary: 2563EB
-            tertiary = Color(0xFF2563EB),
-            onTertiary = Color(0xFFFFFFFF),
+            tertiary = PrimaryColors.TertiaryBlue,
+            onTertiary = UtilityColors.White,
             // Text colors
-            onSurface = Color(0xFFFFFFFF),
-            onBackground = Color(0xFFFFFFFF),
+            onSurface = TextColors.Primary,
+            onBackground = TextColors.Primary,
             // Additional colors from image
-            outline = Color(0xFF79797F),
-            outlineVariant = Color(0xFF9CA3AF),
+            outline = OutlineColors.Primary,
+            outlineVariant = OutlineColors.Secondary,
             // Enhanced color scheme for automatic application
-            error = Color(0xFFEF4444),
-            onError = Color(0xFFFFFFFF),
-            errorContainer = Color(0xFF7F1D1D),
-            onErrorContainer = Color(0xFFFEE2E2),
-            inversePrimary = Color(0xFF0EA5E9),
-            inverseSurface = Color(0xFFE2E8F0),
-            scrim = Color(0xFF000000),
-            surfaceTint = Color(0xFF0EA5E9)
+            error = StatusColors.Error,
+            onError = UtilityColors.White,
+            errorContainer = StatusColors.ErrorContainer,
+            onErrorContainer = StatusColors.ErrorContainerLight,
+            inversePrimary = PrimaryColors.Blue,
+            inverseSurface = SurfaceColors.LightVariant,
+            scrim = UtilityColors.Scrim,
+            surfaceTint = PrimaryColors.Blue
         )
     } else {
         lightColorScheme(
             // Light theme with similar color palette
-            surface = Color(0xFFF8FAFC),
-            background = Color(0xFFFFFFFF),
-            surfaceVariant = Color(0xFFE2E8F0),
-            primary = Color(0xFF0EA5E9),
-            onPrimary = Color(0xFFFFFFFF),
-            secondary = Color(0xFF2F80ED),
-            onSecondary = Color(0xFFFFFFFF),
-            tertiary = Color(0xFF2563EB),
-            onTertiary = Color(0xFFFFFFFF),
-            onSurface = Color(0xFF1E293B),
-            onBackground = Color(0xFF1E293B),
-            outline = Color(0xFF64748B),
-            outlineVariant = Color(0xFF94A3B8),
+            surface = SurfaceColors.Light,
+            background = BackgroundColors.Light,
+            surfaceVariant = SurfaceColors.LightVariant,
+            primary = PrimaryColors.Blue,
+            onPrimary = UtilityColors.White,
+            secondary = PrimaryColors.SecondaryBlue,
+            onSecondary = UtilityColors.White,
+            tertiary = PrimaryColors.TertiaryBlue,
+            onTertiary = UtilityColors.White,
+            onSurface = TextColors.Dark,
+            onBackground = TextColors.Dark,
+            outline = OutlineColors.Light,
+            outlineVariant = OutlineColors.LightVariant,
             // Enhanced color scheme for automatic application
-            error = Color(0xFFDC2626),
-            onError = Color(0xFFFFFFFF),
-            errorContainer = Color(0xFFFEE2E2),
-            onErrorContainer = Color(0xFF7F1D1D),
-            inversePrimary = Color(0xFF0EA5E9),
-            inverseSurface = Color(0xFF1E293B),
-            scrim = Color(0xFF000000),
-            surfaceTint = Color(0xFF0EA5E9)
+            error = StatusColors.ErrorLight,
+            onError = UtilityColors.White,
+            errorContainer = StatusColors.ErrorContainerLight,
+            onErrorContainer = StatusColors.ErrorContainer,
+            inversePrimary = PrimaryColors.Blue,
+            inverseSurface = TextColors.Dark,
+            scrim = UtilityColors.Scrim,
+            surfaceTint = PrimaryColors.Blue
         )
     }
 
@@ -200,34 +201,4 @@ fun MindMirrorNativeTheme(
         shapes = shapes,
         content = content
     )
-
-
-}
-object MindMirrorColors {
-    // Main background color from image: 0B0B12
-    val BackgroundDark = Color(0xFF0B0B12)//0B0B12
-    val BackgroundLight = Color(0xFFFFFFFF)
-
-    // Card/surface colors
-    val SurfaceDark = Color(0xFF1E1E34)
-    val SurfaceLight = Color(0xFFE2E8F0)
-
-    // Primary blue accents from image
-    val PrimaryBlue = Color(0xFF0EA5E9)
-    val SecondaryBlue = Color(0xFF2F80ED)
-    val TertiaryBlue = Color(0xFF2563EB)
-
-    // Text colors
-    val TextPrimary = Color(0xFFFFFFFF)
-    val TextSecondary = Color(0xFF9CA3AF)
-    val TextDark = Color(0xFF1E293B)
-
-    // Outline/border colors
-    val Outline = Color(0xFF79797F)
-    val OutlineVariant = Color(0xFF9CA3AF)
-
-    // Status colors
-    val Success = Color(0xFF10B981)
-    val Warning = Color(0xFFF59E0B)
-    val Error = Color(0xFFEF4444)
 }

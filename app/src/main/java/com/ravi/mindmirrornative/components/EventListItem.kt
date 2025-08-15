@@ -31,10 +31,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ravi.mindmirrornative.ui.theme.MindMirrorNativeTheme
-
-private val BackgroundDark = Color(0xFF0B0B0F)
-private val OnDark = Color(0xFFB7B7C5)
-private val AccentPurple = Color(0xFF6E56CF)
+import com.ravi.mindmirrornative.ui.theme.BackgroundColors
+import com.ravi.mindmirrornative.ui.theme.TextColors
+import com.ravi.mindmirrornative.ui.theme.AccentColors
+import com.ravi.mindmirrornative.ui.theme.UtilityColors
 
 @Composable
 fun EventListItem(
@@ -44,51 +44,50 @@ fun EventListItem(
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         ListItem(
+            headlineContent = {
+                Text(
+                    text = title,
+                    color = TextColors.Muted2,
+                    fontWeight = FontWeight.Medium
+                )
+            },
             leadingContent = {
                 Box(
                     modifier = Modifier
                         .size(32.dp)
-                        .background(AccentPurple, CircleShape),
-                    contentAlignment = Alignment.Center
+                        .background(AccentColors.Purple, CircleShape)
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Warning,
                         contentDescription = null,
-                        tint = Color.White
+                        tint = TextColors.Primary,
+                        modifier = Modifier
+                            .size(16.dp)
+                            .align(Alignment.Center)
                     )
                 }
-            },
-            headlineContent = {
-                Text(text = title, color = Color.White, fontWeight = FontWeight.Medium)
             },
             trailingContent = {
                 Icon(
                     imageVector = Icons.Outlined.ChevronRight,
                     contentDescription = null,
-                    tint = OnDark
+                    tint = TextColors.Secondary
                 )
             },
-            modifier = Modifier
-                .clickable(onClick = onClick)
-                .padding(horizontal = 12.dp)
+            modifier = Modifier.clickable(onClick = onClick)
         )
         HorizontalDivider(
-            modifier = Modifier
-                .padding(start = 12.dp, end = 12.dp)
-                .fillMaxWidth()
-                .height(1.dp),
-            thickness = DividerDefaults.Thickness, color = Color(0x14FFFFFF)
+            thickness = DividerDefaults.Thickness, 
+            color = UtilityColors.Divider
         )
     }
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFF0B0B0F)
+@Preview(showBackground = true)
 @Composable
 private fun PreviewEventListItem() {
     MindMirrorNativeTheme {
-        Surface(modifier = Modifier.fillMaxSize(), color = BackgroundDark) {
-            EventListItem(title = "Significant Events/Incidents")
-        }
+        EventListItem(title = "Significant Events/Incidents")
     }
 }
 
@@ -106,7 +105,7 @@ private fun PreviewEventList() {
     ).shuffled().take(5)
 
     MindMirrorNativeTheme {
-        Surface(modifier = Modifier.fillMaxSize(), color = BackgroundDark) {
+        Surface(modifier = Modifier.fillMaxSize(), color = BackgroundColors.DarkVariant) {
             LazyColumn(
                 contentPadding = PaddingValues(vertical = 8.dp)
             ) {

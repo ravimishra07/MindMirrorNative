@@ -24,6 +24,10 @@ import androidx.compose.ui.unit.sp
 import com.ravi.mindmirror.android.ui.components.common.AppCard
 import com.ravi.mindmirrornative.components.common.Dimens
 import com.ravi.mindmirrornative.ui.theme.MindMirrorNativeTheme
+import com.ravi.mindmirrornative.ui.theme.TextColors
+import com.ravi.mindmirrornative.ui.theme.PrimaryColors
+import com.ravi.mindmirrornative.ui.theme.CardColors
+import com.ravi.mindmirrornative.ui.theme.UtilityColors
 
 /** Mood selection card with 10-step scale and emojis row */
 @Composable
@@ -35,7 +39,7 @@ fun MoodCard(
 ) {
     AppCard(modifier = modifier) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            Text(text = title, color = Color(0xFFE5E7EB), fontSize = 16.sp)
+            Text(text = title, color = TextColors.Muted, fontSize = 16.sp)
             Spacer(Modifier.height(Dimens.lg))
             // Emojis row mock (could be icons in assets later)
             Row(
@@ -51,7 +55,7 @@ fun MoodCard(
             // 10 buttons 1..10
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Dimens.sm)) {
                 (1..10).forEach { i ->
-                    val bg = if (i == current) Color(0xFF3B82F6) else Color(0xFF1F2937)
+                    val bg = if (i == current) PrimaryColors.BlueVariant else CardColors.Border
                     Column(
                         modifier = Modifier
                             .weight(1f)
@@ -60,7 +64,7 @@ fun MoodCard(
                             .clickable { onChange(i) }
                             .padding(vertical = Dimens.md),
                         horizontalAlignment = Alignment.CenterHorizontally
-                    ) { Text(i.toString(), color = Color.White, fontSize = 16.sp) }
+                    ) { Text(i.toString(), color = UtilityColors.White, fontSize = 16.sp) }
                 }
             }
         }

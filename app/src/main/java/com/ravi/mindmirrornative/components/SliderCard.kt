@@ -18,9 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-
 import androidx.compose.ui.unit.dp
-
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -41,6 +39,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import com.ravi.mindmirrornative.cursor.EmojiStrip
 import kotlin.math.roundToInt
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -51,7 +55,7 @@ fun SliderCard(
     initial: Int = 6,
     onValueChanged: (Int) -> Unit = {}
 ) {
-    var value by remember { mutableStateOf(initial.coerceIn(min, max)) }
+    var value by remember(min, max, initial) { mutableStateOf(initial.coerceIn(min, max)) }
 
     val bg = Color(0xFF0E1523)          // dark card
     val textPrimary = Color(0xFFEAF0FF) // light text
@@ -66,7 +70,7 @@ fun SliderCard(
             .fillMaxWidth()
             .padding(16.dp)
     ) {
-        Column (modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -77,8 +81,12 @@ fun SliderCard(
             }
 
             Spacer(Modifier.height(12.dp))
-           // add the specfic view
-            val fraction = if (max != min) ((value - min).toFloat() / (max - min).toFloat()).coerceIn(0f, 1f) else 0f
+            // add the specfic view
+            val fraction =
+                if (max != min) ((value - min).toFloat() / (max - min).toFloat()).coerceIn(
+                    0f,
+                    1f
+                ) else 0f
             EmojiStrip(sliderFraction = fraction)
             Spacer(Modifier.height(12.dp))
 
@@ -147,7 +155,7 @@ fun SliderCard(
 }
 
 @Composable
-fun MoodView(){
+fun MoodView() {
     val bg = Color(0xFF0E1523)          // dark card
     val textPrimary = Color(0xFFEAF0FF) // light text
     val textSecondary = Color(0xFF94A3B8)
@@ -177,6 +185,7 @@ fun MoodView(){
         }
     }
 }
+
 @androidx.compose.ui.tooling.preview.Preview
 @androidx.compose.runtime.Composable
 private fun MoodSliderPreview() {
@@ -185,4 +194,25 @@ private fun MoodSliderPreview() {
         MoodView()
     }
 
+}
+
+@androidx.compose.ui.tooling.preview.Preview(name = "Slider Card Animated", showBackground = true)
+@androidx.compose.runtime.Composable
+private fun PreviewSliderCardAnimated() {
+    val min = 1
+    val max = 10
+    val transition = rememberInfiniteTransition(label = "sliderCardAnim")
+    val fraction by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1600, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "fraction"
+    )
+    val animatedValue = (min + fraction * (max - min)).roundToInt()
+    Column {
+        SliderCard(initial = animatedValue, min = min, max = max)
+    }
 }

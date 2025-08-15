@@ -22,6 +22,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ravi.mindmirrornative.ui.theme.PrimaryColors
+import com.ravi.mindmirrornative.ui.theme.SurfaceColors
+import com.ravi.mindmirrornative.ui.theme.UtilityColors
 
 @Composable
 fun DateCard(
@@ -32,9 +35,9 @@ fun DateCard(
     onClick: (() -> Unit)? = null
 ) {
     val backgroundColor = if (isSelected) {
-        Color(0xFF0EA5E9)
+        PrimaryColors.Blue
     } else {
-        Color(0xFF161626)
+        SurfaceColors.DarkVariant
     }
     
     if (onClick != null) {
@@ -57,14 +60,14 @@ fun DateCard(
                     text = date,
                     fontSize = 22.sp, // Slightly larger font
                     fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    color = UtilityColors.White
                 )
                 Spacer(modifier = Modifier.height(4.dp)) // Added spacing between date and day
                 Text(
                     text = day,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium, // Changed to medium weight
-                    color = Color.White.copy(alpha = 0.9f) // Slightly transparent for better hierarchy
+                    color = UtilityColors.White.copy(alpha = 0.9f) // Slightly transparent for better hierarchy
                 )
             }
         }
@@ -85,14 +88,14 @@ fun DateCard(
                     text = date,
                     fontSize = 22.sp, // Slightly larger font
                     fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    color = UtilityColors.White
                 )
                 Spacer(modifier = Modifier.height(4.dp)) // Added spacing between date and day
                 Text(
                     text = day,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium, // Changed to medium weight
-                    color = Color.White.copy(alpha = 0.9f) // Slightly transparent for better hierarchy
+                    color = UtilityColors.White.copy(alpha = 0.9f) // Slightly transparent for better hierarchy
                 )
             }
         }

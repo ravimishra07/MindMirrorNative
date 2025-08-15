@@ -1,6 +1,11 @@
 package com.ravi.mindmirrornative.cursor
 
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -126,6 +131,25 @@ private fun PreviewEmojiStrip_Interactive() {
 	MindMirrorNativeTheme(darkTheme = true) {
 		EmojiStripInteractive(initialSelectedIndex = 2)
 	}
+}
+
+
+@Preview(showBackground = false)
+@Composable
+private fun PreviewEmojiStrip_AnimatedProximity() {
+    MindMirrorNativeTheme(darkTheme = true) {
+        val transition = rememberInfiniteTransition(label = "fractionTransition")
+        val fraction by transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 1600, easing = LinearEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "fractionValue"
+        )
+        EmojiStrip(selectedIndex = -1, sliderFraction = fraction)
+    }
 }
 
 

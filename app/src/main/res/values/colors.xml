@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Legacy Material Design colors -->
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
@@ -7,4 +8,82 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    
+    <!-- MindMirror Color Palette -->
+    <!-- Background Colors -->
+    <color name="background_dark">#FF0B0B12</color>
+    <color name="background_dark_variant">#FF0B0B0F</color>
+    <color name="background_dark_variant2">#FF12121A</color>
+    <color name="background_light">#FFFFFFFF</color>
+    <color name="background_light_variant">#FFF8FAFC</color>
+    
+    <!-- Surface Colors -->
+    <color name="surface_dark">#FF01030C</color>
+    <color name="surface_dark_variant">#FF161626</color>
+    <color name="surface_dark_variant2">#FF1E1E34</color>
+    <color name="surface_light">#FFF8FAFC</color>
+    <color name="surface_light_variant">#FFE2E8F0</color>
+    
+    <!-- Primary Colors (Blue Accents) -->
+    <color name="primary_blue">#FF0EA5E9</color>
+    <color name="primary_blue_secondary">#FF2F80ED</color>
+    <color name="primary_blue_tertiary">#FF2563EB</color>
+    <color name="primary_blue_variant">#FF3B82F6</color>
+    <color name="primary_blue_variant2">#FF22D3EE</color>
+    
+    <!-- Text Colors -->
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#FF9CA3AF</color>
+    <color name="text_dark">#FF1E293B</color>
+    <color name="text_muted">#FFE5E7EB</color>
+    <color name="text_muted2">#FFB7B7C5</color>
+    <color name="text_muted3">#FF6B7280</color>
+    <color name="text_muted4">#FF94A3B8</color>
+    <color name="text_muted5">#FF64748B</color>
+    
+    <!-- Outline/Border Colors -->
+    <color name="outline_primary">#FF79797F</color>
+    <color name="outline_secondary">#FF9CA3AF</color>
+    <color name="outline_light">#FF64748B</color>
+    <color name="outline_light_variant">#FF94A3B8</color>
+    <color name="outline_dark">#FF1F2937</color>
+    <color name="outline_dark_variant">#FF4C1D95</color>
+    <color name="outline_dark_variant2">#FF164E63</color>
+    
+    <!-- Status Colors -->
+    <color name="status_success">#FF10B981</color>
+    <color name="status_warning">#FFF59E0B</color>
+    <color name="status_error">#FFEF4444</color>
+    <color name="status_error_light">#FFDC2626</color>
+    <color name="status_error_container">#FF7F1D1D</color>
+    <color name="status_error_container_light">#FFFEE2E2</color>
+    
+    <!-- Card Colors -->
+    <color name="card_background">#FF111827</color>
+    <color name="card_background_variant">#FF0E1523</color>
+    <color name="card_background_variant2">#FF0F203A</color>
+    <color name="card_border">#FF1F2937</color>
+    <color name="card_border_variant">#FF1B2A44</color>
+    
+    <!-- Gradient Colors -->
+    <color name="gradient_purple_start">#FF6C2BD9</color>
+    <color name="gradient_purple_end">#FF9333EA</color>
+    <color name="gradient_blue_start">#FF0EA5E9</color>
+    <color name="gradient_blue_end">#FF22D3EE</color>
+    <color name="gradient_track_start">#FF1F6FFF</color>
+    <color name="gradient_track_end">#FF23B1FF</color>
+    
+    <!-- Accent Colors -->
+    <color name="accent_purple">#FF6E56CF</color>
+    <color name="accent_purple_variant">#FFE6DFEF</color>
+    <color name="accent_purple_variant2">#FFF5F3FF</color>
+    
+    <!-- Utility Colors -->
+    <color name="transparent">#00000000</color>
+    <color name="scrim">#FF000000</color>
+    <color name="divider">#14FFFFFF</color>
+    
+    <!-- Legacy colors for compatibility -->
+    <color name="emoji_face_color">#FF403408</color>
+    <color name="emoji_background">#FF7896FF</color>
 </resources>

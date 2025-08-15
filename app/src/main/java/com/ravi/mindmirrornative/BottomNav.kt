@@ -22,6 +22,8 @@ import androidx.navigation.compose.*
 import com.ravi.mindmirrornative.ui.screens.home.HomeScreen
 import com.ravi.mindmirrornative.components.EventListItem
 import com.ravi.mindmirrornative.ui.theme.MindMirrorNativeTheme
+import com.ravi.mindmirrornative.ui.theme.BackgroundColors
+import com.ravi.mindmirrornative.ui.theme.TextColors
 import androidx.navigation.NavDestination.Companion.hierarchy
 
 
@@ -35,59 +37,44 @@ sealed class BottomNavItem(val route: String, val label: String, val icon: Image
 // --------- Root Composable ---------
 @Composable
 fun RootBottomNav() {
-    val containerColor = Color(0xFF12121A)
-    val tabs = listOf(
-        BottomNavItem.Home,
-        BottomNavItem.Stats,
-        BottomNavItem.Profile
-    )
-
+    val containerColor = BackgroundColors.DarkVariant2
+    
     val navController = rememberNavController()
-
+    
     Scaffold(
-        containerColor = Color(0xFF0B0B0F),
         bottomBar = {
-            BottomNavigationBar(
-                navController = navController,
-                tabs = tabs,
-                containerColor = containerColor
-            )
+            NavigationBar(
+                containerColor = containerColor,
+                contentColor = TextColors.Primary,
+                tonalElevation = 0.dp
+            ) {
+                val navBackStackEntry by navController.currentBackStackEntryAsState()
+                val currentDestination = navBackStackEntry?.destination
+                
+                listOf(
+                    BottomNavItem.Home,
+                    BottomNavItem.Stats,
+                    BottomNavItem.Profile
+                ).forEach { screen ->
+                    NavigationBarItem(
+                        icon = { Icon(screen.icon, contentDescription = screen.label) },
+                        label = { Text(screen.label) },
+                        selected = currentDestination.matchesTopLevelRoute(screen.route),
+                        onClick = {
+                            navController.navigate(screen.route) {
+                                popUpTo(navController.graph.findStartDestination().id) {
+                                    saveState = true
+                                }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        }
+                    )
+                }
+            }
         }
-    ) { padding ->
-        BottomNavGraph(
-            navController = navController,
-            modifier = Modifier.padding(padding)
-        )
-    }
-}
-
-// --------- Bottom Bar ---------
-@Composable
-fun BottomNavigationBar(
-    navController: NavHostController,
-    tabs: List<BottomNavItem>,
-    containerColor: Color
-) {
-    NavigationBar(containerColor = containerColor) {
-        val backStackEntry by navController.currentBackStackEntryAsState()
-        val currentDestination = backStackEntry?.destination
-
-        tabs.forEach { tab ->
-            val selected = currentDestination.matchesTopLevelRoute(tab.route)
-            NavigationBarItem(
-                selected = selected,
-                onClick = {
-                    navController.navigate(tab.route) {
-                        popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
-                },
-                icon = { Icon(tab.icon, contentDescription = "${tab.label} tab") },
-                label = { Text(tab.label, fontWeight = FontWeight.Medium) },
-                alwaysShowLabel = true
-            )
-        }
+    ) { innerPadding ->
+        BottomNavGraph(navController = navController, modifier = Modifier.padding(innerPadding))
     }
 }
 
@@ -113,16 +100,16 @@ fun NavDestination?.matchesTopLevelRoute(route: String): Boolean {
 // --------- Placeholder Screens ---------
 @Composable
 private fun StatsScreen() {
-    Surface(color = Color(0xFF0B0B0F), modifier = Modifier.fillMaxSize()) {
+    Surface(color = BackgroundColors.DarkVariant, modifier = Modifier.fillMaxSize()) {
         Box(modifier = Modifier.fillMaxSize()) {
-            Text("Stats", color = Color.White)
+            Text("Stats", color = TextColors.Primary)
         }
     }
 }
 
 @Composable
 private fun ProfileScreen() {
-    Surface(color = Color(0xFF0B0B0F), modifier = Modifier.fillMaxSize()) {
+    Surface(color = BackgroundColors.DarkVariant, modifier = Modifier.fillMaxSize()) {
         val titles = listOf(
             "Significant Events/Incidents",
             "Doctor Visits",
