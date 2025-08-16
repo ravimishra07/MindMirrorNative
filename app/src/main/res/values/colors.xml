@@ -72,6 +72,8 @@
     <color name="gradient_blue_end">#FF22D3EE</color>
     <color name="gradient_track_start">#FF1F6FFF</color>
     <color name="gradient_track_end">#FF23B1FF</color>
+    <color name="gradient_date_blue">#FF4A6FFF</color>
+    <color name="gradient_date_purple">#FF9D66FF</color>
     
     <!-- Accent Colors -->
     <color name="accent_purple">#FF6E56CF</color>

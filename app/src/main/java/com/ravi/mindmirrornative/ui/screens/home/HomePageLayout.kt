@@ -21,6 +21,7 @@ import java.util.Date
 import java.util.Locale
 import androidx.compose.ui.graphics.Color
 import com.ravi.mindmirrornative.components.DateCard
+import com.ravi.mindmirrornative.components.GraphCard
 import com.ravi.mindmirrornative.components.SliderCard
 import com.ravi.mindmirrornative.components.Toolbar
 
@@ -79,6 +80,7 @@ fun HomePageLayout(
         }
 
         SliderCard()
+        GraphCard()
     }
 }
 

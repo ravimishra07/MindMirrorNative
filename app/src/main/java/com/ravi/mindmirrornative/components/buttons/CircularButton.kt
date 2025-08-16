@@ -18,7 +18,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.ravi.mindmirrornative.ui.theme.MindMirrorColors.SurfaceDark
+import com.ravi.mindmirrornative.ui.theme.BackgroundColors
 
 /**
  * Circular button component that matches the design from the image.
@@ -35,7 +35,7 @@ fun CircularButton(
     modifier: Modifier = Modifier,
     size: Dp = 50.dp,
     iconSize: Dp = 24.dp,
-    backgroundColor: Color = SurfaceDark,
+    backgroundColor: Color = BackgroundColors.DarkVariant,
     iconTint: Color = Color.White,
     enabled: Boolean = true
 ) {

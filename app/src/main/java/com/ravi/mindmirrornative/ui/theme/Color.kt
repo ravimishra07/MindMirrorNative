@@ -78,6 +78,8 @@ object GradientColors {
     val BlueEnd = Color(0xFF22D3EE)
     val TrackStart = Color(0xFF1F6FFF)
     val TrackEnd = Color(0xFF23B1FF)
+    val DateBlue = Color(0xFF4A6FFF)
+    val DatePurple = Color(0xFF9D66FF)
 }
 
 object AccentColors {

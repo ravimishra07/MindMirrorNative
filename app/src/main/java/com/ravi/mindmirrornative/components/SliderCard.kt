@@ -45,6 +45,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import com.ravi.mindmirrornative.ui.theme.SurfaceColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -57,14 +58,13 @@ fun SliderCard(
 ) {
     var value by remember(min, max, initial) { mutableStateOf(initial.coerceIn(min, max)) }
 
-    val bg = Color(0xFF0E1523)          // dark card
     val textPrimary = Color(0xFFEAF0FF) // light text
     val textSecondary = Color(0xFF94A3B8)
     val trackStart = Color(0xFF1F6FFF)
     val trackEnd = Color(0xFF23B1FF)
 
     Surface(
-        color = bg,
+        color = SurfaceColors.DarkVariant,
         shape = RoundedCornerShape(16.dp),
         modifier = Modifier
             .fillMaxWidth()

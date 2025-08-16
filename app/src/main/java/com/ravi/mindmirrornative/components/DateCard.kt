@@ -17,11 +17,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ravi.mindmirrornative.ui.theme.GradientColors
 import com.ravi.mindmirrornative.ui.theme.PrimaryColors
 import com.ravi.mindmirrornative.ui.theme.SurfaceColors
 import com.ravi.mindmirrornative.ui.theme.UtilityColors
@@ -35,49 +37,60 @@ fun DateCard(
     onClick: (() -> Unit)? = null
 ) {
     val backgroundColor = if (isSelected) {
-        PrimaryColors.Blue
+        Brush.verticalGradient(
+            colors = listOf(
+                GradientColors.DateBlue,
+                GradientColors.DatePurple
+            )
+        )
     } else {
-        SurfaceColors.DarkVariant
+        Brush.verticalGradient(
+            colors = listOf(SurfaceColors.DarkVariant, SurfaceColors.DarkVariant)
+        )
     }
     
     if (onClick != null) {
         Surface(
             modifier = modifier,
-            shape = RoundedCornerShape(20.dp), // Increased corner radius
-            color = backgroundColor,
-            shadowElevation = 8.dp, // Increased shadow elevation
-            tonalElevation = 4.dp, // Added tonal elevation for better depth
+            shape = RoundedCornerShape(20.dp),
+            color = Color.Transparent,
+            shadowElevation = 8.dp,
+            tonalElevation = 4.dp,
             onClick = onClick
         ) {
-            Column(
+            Box(
                 modifier = Modifier
                     .size(width = 70.dp, height = 85.dp)
-                    .padding(8.dp), // Added internal padding
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
+                    .background(backgroundColor, RoundedCornerShape(20.dp))
+                    .padding(8.dp),
+                contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = date,
-                    fontSize = 22.sp, // Slightly larger font
-                    fontWeight = FontWeight.Bold,
-                    color = UtilityColors.White
-                )
-                Spacer(modifier = Modifier.height(4.dp)) // Added spacing between date and day
-                Text(
-                    text = day,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium, // Changed to medium weight
-                    color = UtilityColors.White.copy(alpha = 0.9f) // Slightly transparent for better hierarchy
-                )
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = date,
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = UtilityColors.White
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = day,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = UtilityColors.White.copy(alpha = 0.9f)
+                    )
+                }
             }
         }
     } else {
         Box(
             modifier = modifier
                 .size(width = 70.dp, height = 85.dp)
-                .clip(RoundedCornerShape(20.dp)) // Increased corner radius
-                .background(backgroundColor)
-                .padding(8.dp) // Added internal padding
+                .background(backgroundColor, RoundedCornerShape(20.dp))
+                .padding(8.dp)
         ) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -86,16 +99,16 @@ fun DateCard(
             ) {
                 Text(
                     text = date,
-                    fontSize = 22.sp, // Slightly larger font
+                    fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
                     color = UtilityColors.White
                 )
-                Spacer(modifier = Modifier.height(4.dp)) // Added spacing between date and day
+                Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = day,
                     fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium, // Changed to medium weight
-                    color = UtilityColors.White.copy(alpha = 0.9f) // Slightly transparent for better hierarchy
+                    fontWeight = FontWeight.Medium,
+                    color = UtilityColors.White.copy(alpha = 0.9f)
                 )
             }
         }
@@ -111,7 +124,7 @@ fun DateCardRow(
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         dates.forEachIndexed { index, (date, day) ->
             DateCard(
@@ -150,7 +163,7 @@ fun PreviewSingleDateCard() {
         DateCard(
             date = "25",
             day = "Wed",
-            isSelected = false
+            isSelected = true
         )
         DateCard(
             date = "26",
