@@ -19,7 +19,7 @@ import com.ravi.mindmirrornative.ui.theme.TextColors
 fun GraphCard() {
     val data = listOf(6f, 4f, 7f, 5f, 7f, 8f, 10f)
     val dates = listOf("Mar 14", "Mar 15", "Mar 16", "Mar 17", "Mar 18", "Mar 19", "Mar 20")
-    
+    3
     val chartEntries = data.mapIndexed { index, value ->
         entryOf(index.toFloat(), value)
     }
