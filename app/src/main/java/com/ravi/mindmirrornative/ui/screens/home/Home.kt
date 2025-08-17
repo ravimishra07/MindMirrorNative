@@ -1,7 +1,6 @@
 package com.ravi.mindmirrornative.ui.screens.home
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.Box
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -15,7 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.ravi.mindmirrornative.components.HomePageLayout
+import com.ravi.mindmirror.android.ui.components.HomePageLayout
 import com.ravi.mindmirrornative.ui.theme.TextColors
 
 @Composable

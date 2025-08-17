@@ -1,0 +1,159 @@
+{
+  "project_info": {
+    "project_number": "270412335979",
+    "firebase_url": "https://projectsam-9d34e-default-rtdb.firebaseio.com",
+    "project_id": "projectsam-9d34e",
+    "storage_bucket": "projectsam-9d34e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:270412335979:android:5f753db69ddd2226bb9a2e",
+        "android_client_info": {
+          "package_name": "com.ravi.mindmirrornative"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "270412335979-8uq0bvr861pfg5qaug9uqkosin17o1bv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ravi.mindmirrornative",
+            "certificate_hash": "17459ccfb9c3fc2bc301735ad9c88268cc91cc97"
+          }
+        },
+        {
+          "client_id": "270412335979-dhenf1s3smb3l9gtrl4tsj4f49l6s84k.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPghgln0-wwr1YA0S__uvboMo_fq6np6g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "270412335979-dhenf1s3smb3l9gtrl4tsj4f49l6s84k.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:270412335979:android:d562be130c8292e5bb9a2e",
+        "android_client_info": {
+          "package_name": "com.ravi.samcomposeapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "270412335979-ifb5jn2qco9ur7evqeq5078oveeqbrer.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ravi.samcomposeapp",
+            "certificate_hash": "a7f24380482709d22b3ab5cbfd47636c7f2a4d42"
+          }
+        },
+        {
+          "client_id": "270412335979-dhenf1s3smb3l9gtrl4tsj4f49l6s84k.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPghgln0-wwr1YA0S__uvboMo_fq6np6g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "270412335979-dhenf1s3smb3l9gtrl4tsj4f49l6s84k.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:270412335979:android:2c663e3f3718f1f2bb9a2e",
+        "android_client_info": {
+          "package_name": "com.ravi.tuitionapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "270412335979-rb6c6lstoujgnov5eo5e760d299mfcvc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ravi.tuitionapp",
+            "certificate_hash": "a7f24380482709d22b3ab5cbfd47636c7f2a4d42"
+          }
+        },
+        {
+          "client_id": "270412335979-dhenf1s3smb3l9gtrl4tsj4f49l6s84k.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPghgln0-wwr1YA0S__uvboMo_fq6np6g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "270412335979-dhenf1s3smb3l9gtrl4tsj4f49l6s84k.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:270412335979:android:716c83bebab18d9fbb9a2e",
+        "android_client_info": {
+          "package_name": "com.ravi.tutorprentapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "270412335979-h3d1p28jequptop82tue7bk1308s2gvl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ravi.tutorprentapp",
+            "certificate_hash": "a7f24380482709d22b3ab5cbfd47636c7f2a4d42"
+          }
+        },
+        {
+          "client_id": "270412335979-dhenf1s3smb3l9gtrl4tsj4f49l6s84k.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPghgln0-wwr1YA0S__uvboMo_fq6np6g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "270412335979-dhenf1s3smb3l9gtrl4tsj4f49l6s84k.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
