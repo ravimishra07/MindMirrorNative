@@ -7,9 +7,8 @@ import com.ravi.mindmirrornative.domain.model.User
 import com.ravi.mindmirrornative.domain.repository.UserRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
 
-class UserRepositoryImpl @Inject constructor(
+class UserRepositoryImpl(
     private val userDao: UserDao
 ) : UserRepository {
 

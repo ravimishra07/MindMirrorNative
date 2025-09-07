@@ -7,9 +7,8 @@ import com.ravi.mindmirrornative.domain.model.MetricDefinition
 import com.ravi.mindmirrornative.domain.repository.MetricDefinitionRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
 
-class MetricDefinitionRepositoryImpl @Inject constructor(
+class MetricDefinitionRepositoryImpl(
     private val metricDefinitionDao: MetricDefinitionDao
 ) : MetricDefinitionRepository {
 
